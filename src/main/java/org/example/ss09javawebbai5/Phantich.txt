@@ -1,0 +1,24 @@
+1.Khách chọn ngôn ngữ:
+Người dùng bấm nút chọn ngôn ngữ ở menu (Tiếng Nhật/Tiếng Hàn).
+2.Gửi yêu cầu lên server:
+Trang web gửi kèm thông tin ngôn ngữ mới lên URL dưới dạng ?lang=jp hoặc ?lang=kr.
+3.Spring “bắt” yêu cầu đổi ngôn ngữ:
+Bộ phận LocaleChangeInterceptor sẽ “bắt” tham số lang này và đổi ngôn ngữ cho hệ thống.
+4.Ghi nhớ ngôn ngữ:
+Dùng CookieLocaleResolver để lưu lựa chọn ngôn ngữ vào cookie –> hôm sau khách quay lại thì vẫn giữ nguyên ngôn ngữ khách đã chọn, không phải chọn lại nữa.
+5.Quá trình render trang:
+Giao diện sẽ tự động lấy từ vựng đúng ngôn ngữ từ file từ điển tương ứng (messages_jp.properties, v.v).
+6.Trường hợp nhập mã ngôn ngữ “trên trời”:
+Nếu khách nhập ?lang=ar (ví dụ), hệ thống sẽ tự động quay về Tiếng Anh, không bị lỗi hay trắng trang.
+
+
+CookieLocaleResolver: Ngôn ngữ lưu trong cookie nên khi tắt trình duyệt đi mở lại, vào lại trang vẫn nhớ ngôn ngữ đã chọn.
+SessionLocaleResolver: Chỉ nhớ trong 1 phiên truy cập, khi tắt trình duyệt thì “quên” liền.
+Kết luận: Đúng yêu cầu Sếp ("quay lại web sẽ vẫn nhớ"), nên phải dùng CookieLocaleResolver.
+
+
+Mô tả test:
+
+Khách nhập thủ công URL: http://localhost:8080/?lang=ar (mã “ar” không hỗ trợ).
+Giao diện hiển thị toàn bộ vẫn bằng tiếng Anh (Hello, Cart, Promotion). Không xuất hiện lỗi, không trắng trang, website vẫn hoạt động mượt.
+Cơ chế fallback về tiếng Anh của Spring sẽ tự động kích hoạt mà không cần code thêm gì đặc biệt.

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>I18N Demo</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; margin: 24px; }
+        .menu { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+        .menu a { padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px; text-decoration: none; }
+        .menu a:hover { background: #f5f5f5; }
+        ul { padding-left: 18px; }
+    </style>
+</head>
+<body>
+
+<div class="menu">
+    <strong th:text="#{language}">Language</strong>
+    <a th:href="@{/(lang='en')}" th:text="#{english}">English</a>
+    <a th:href="@{/(lang='ja')}" th:text="#{japanese}">Japanese</a>
+    <a th:href="@{/(lang='ko')}" th:text="#{korean}">Korean</a>
+</div>
+
+<h1 th:text="#{hello}">Hello</h1>
+
+<ul>
+    <li th:text="#{cart}">Cart</li>
+    <li th:text="#{promotion}">Promotion</li>
+</ul>
+
+<p>
+    <a th:href="@{/(lang='ar')}" >Test bẫy dữ liệu: ?lang=ar (fallback về English)</a>
+</p>
+
+</body>
+</html>
+
